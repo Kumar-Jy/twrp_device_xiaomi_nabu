@@ -1,5 +1,8 @@
 import /init.recovery.qcom_decrypt.rc
 
+on early-init
+    start clean_vintf
+
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     # Create location for fs_mgr to store abbreviated output from filesystem
@@ -9,6 +12,15 @@ on init
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    # qseecomd (runs as system) keeps the TZ secure file system in
+    # /mnt/vendor/persist/data; without it gatekeeper/spblob verify hangs and
+    # wedges the keymaster TA, so lockscreen decryption never succeeds.
+    # Mount persist once at TWRP's own /persist, then bind it to the vendor
+    # path, so TWRP does not hit EBUSY when it tries to mount /persist itself.
+    wait /dev/block/bootdevice/by-name/persist
+    mount ext4 /dev/block/bootdevice/by-name/persist /persist noatime nosuid nodev
+    mkdir /mnt/vendor/persist 0771 root system
+    mount none /persist /mnt/vendor/persist bind
     # Set fscklog permission
     chown root system /dev/fscklogs/log
     chmod 0770 /dev/fscklogs/log
@@ -17,3 +29,11 @@ on fs
 on boot
     start health-hal-2-1
     setprop sys.usb.config adb
+
+#drops VINTF fragments TWRP did not ship (they hang TWRP on splash via a keystore2 crash loop)
+service clean_vintf /system/bin/sh /system/bin/clean_vintf.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

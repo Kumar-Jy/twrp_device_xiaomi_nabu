@@ -99,7 +99,7 @@
 
 		<style name="tab">
 			<highlight color="%highlight_color%"/>
-			<fill color="%accent_color%"/>
+			<fill color="%transparent%"/>
 			<font resource="font_s" color="%text_button_color%"/>
 		</style>
 
@@ -314,7 +314,7 @@
 			</text>
 
 			<text style="text_m">
-				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+				<placement x="%col1_x_header%" y="%row4_header_y%" w="1736"/>
 				<text>{@select_file_from_storage=Select File from %tw_storage_display_name% (%tw_storage_free_size% MB)}</text>
 			</text>
 
@@ -534,18 +534,18 @@
 			<template name="page"/>
 
 			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<placement x="%col1_x_header%" y="%row3_header_y%" w="1736"/>
 				<text>{@install_zip_count_hdr=Install Zip %tw_zip_index% of %tw_zip_queue_count%}</text>
 			</text>
 
 			<text style="text_m">
-				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+				<placement x="%col1_x_header%" y="%row4_header_y%" w="1736"/>
 				<text>%tw_file%</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<condition var1="tw_operation_state" var2="1"/>
@@ -679,7 +679,7 @@
 
 			<button style="main_button_half_width">
 				<condition var1="tw_sleep" op="&gt;" var2="0"/>
-				<placement x="%center_x%" y="%row15a_y%"/>
+				<placement x="%col2_x_right%" y="%row15a_y%"/>
 				<text>{@cancel_btn=Cancel}</text>
 				<actions>
 					<action function="set">tw_install_reboot=0</action>
@@ -918,9 +918,9 @@
 				<text>%tw_action_text2%</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<button style="main_button_half_width">
 				<condition var1="tw_has_cancel" var2="1"/>
@@ -965,9 +965,9 @@
 				<text>%tw_action_text2%</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<condition var1="tw_operation_state" var2="1"/>
@@ -2420,9 +2420,9 @@
 				<text>{@restore_try_decrypt=Encrypted Backup - Trying Decryption}</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<action function="decrypt_backup"/>
@@ -3085,7 +3085,7 @@
 
 			<text style="text_m">
 				<condition var1="tw_has_boot_slots" var2="1"/>
-				<placement x="%col1_x_header%" y="%row14_y%"/>
+				<placement x="%col1_x_header%" y="%row4_header_y%"/>
 				<text>{@current_boot_slot=Current Slot: %tw_active_slot%}</text>
 			</text>
 
@@ -3273,6 +3273,12 @@
 			<template name="tabs_settings"/>
 
 			<fill color="%text_color%">
+				<condition var1="arkt_rounded_corners" var2="1"/>
+				<placement x="16" y="%row_tab_y%" w="368" h="%tab_indicator_height%"/>
+			</fill>
+
+			<fill color="%text_color%">
+				<condition var1="arkt_rounded_corners" var2="0"/>
 				<placement x="0" y="%row_tab_y%" w="%tab5_width%" h="%tab_indicator_height%"/>
 			</fill>
 
@@ -3570,6 +3576,31 @@
 				</actions>
 			</slidervalue>
 
+			<slidervalue>
+				<placement x="col1_x_left" y="%row15_y%" w="%content_width%"/>
+				<text>Background Blur: %arkt_blur_val%%</text>
+				<data variable="arkt_blur_val" min="0" max="100"/>
+			</slidervalue>
+
+			<checkbox>
+				<placement x="%col1_x_left%" y="%row17a_y%"/>
+				<text>Enable Rounded Corners</text>
+				<data variable="arkt_rounded_corners"/>
+			</checkbox>
+
+			<checkbox>
+				<placement x="%col1_x_left%" y="%row13_y%"/>
+				<text>Exclude Blur from Status Bar</text>
+				<data variable="arkt_blur_exclude_status"/>
+			</checkbox>
+
+			<checkbox>
+				<placement x="%col1_x_left%" y="%row14a_y%"/>
+				<text>Exclude Dark Tint from Status Bar</text>
+				<condition var1="arkt_blur_exclude_status" var2="1"/>
+				<data variable="arkt_tint_exclude_status"/>
+			</checkbox>
+
 			<action>
 				<touch key="home"/>
 				<action function="page">main</action>
@@ -3654,6 +3685,12 @@
 			<template name="tabs_settings"/>
 
 			<fill color="%text_color%">
+				<condition var1="arkt_rounded_corners" var2="1"/>
+				<placement x="%tab5_col5_x%" y="%row_tab_y%" w="368" h="%tab_indicator_height%"/>
+			</fill>
+
+			<fill color="%text_color%">
+				<condition var1="arkt_rounded_corners" var2="0"/>
 				<placement x="%tab5_col5_x%" y="%row_tab_y%" w="%tab5_width%" h="%tab_indicator_height%"/>
 			</fill>
 
@@ -3908,7 +3945,7 @@
 						<action function="page">wintools</action>
 					</actions>
 				</listitem>
-				<listitem name="Rotate Screen to Portrait">
+				<listitem name="Rotate Screen to %arkt_next_rotation%">
 				<action function="rotationbyarkt"/>
 				</listitem>
 			</listbox>
@@ -4360,7 +4397,7 @@
 			</button>
 
 			<button style="main_button_half_width">
-edi				<conditions>
+				<conditions>
 					<condition var1="tw_include_nano" var2="1"/>
 					<condition var1="tw_fm_isfolder" var2="0"/>
 				</conditions>
@@ -4743,9 +4780,9 @@ edi				<conditions>
 				<text>%tw_fm_text1%</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<conditions>
@@ -5215,9 +5252,9 @@ edi				<conditions>
 				<text>{@decrypt_data_trying=Trying Decryption}</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<action function="decrypt"/>
@@ -5300,9 +5337,9 @@ edi				<conditions>
 				<text>{@refresh_sizes_btn=Refresh Sizes}</text>
 			</text>
 
-			<template name="console"/>
+			<template name="console_install_max"/>
 
-			<template name="progress_bar"/>
+			<template name="progress_bar_install_max"/>
 
 			<action>
 				<action function="refreshsizes"/>
@@ -5847,11 +5884,9 @@ edi				<conditions>
 		</page>
 
 		<page name="select_storage">
-			<fill color="%semi_transparent%">
-				<placement x="0" y="0" w="%screen_width%" h="%screen_height%"/>
-			</fill>
+			<background color="%semi_transparent%"/>
 
-			<fill color="%background_color%">
+			<fill color="%background_color%" radius="32">
 				<placement x="%col2_x_left%" y="row4_y" w="%dialog_width%" h="%dialog_height%"/>
 			</fill>
 
@@ -6054,34 +6089,39 @@ edi				<conditions>
 			</text>
 
 			<button style="main_button">
+				<condition var1="tw_busy" var2="0"/>
 				<placement x="%col1_x_left%" y="%row2_y%"/>
 				<text>Enable MSC</text>
 				<action function="mscbyarkt"/>
 			</button>
 
 			<button style="main_button">
+				<condition var1="tw_busy" var2="0"/>
 				<placement x="%center_x%" y="%row2_y%"/>
 				<text>Format Partitions</text>
 				<actions>
 					<action function="set">arkt_format_esp=1</action>
 					<action function="set">arkt_format_win=1</action>
-					<action function="overlay">winformat_warn</action>
+					<action function="formatbyarkt"></action>
 				</actions>
 			</button>
 
 			<button style="main_button">
+				<condition var1="tw_busy" var2="0"/>
 				<placement x="%col1_x_left%" y="%row6a_y%"/>
 				<text>List Partitions</text>
 				<action function="printpartitionsbyarkt"/>
 			</button>
 
 			<button style="main_button">
+				<condition var1="tw_busy" var2="0"/>
 				<placement x="%center_x%" y="%row6a_y%"/>
-				<text>Retore Partitions</text>
+				<text>Restore Partitions</text>
 				<action function="restorebyarkt"/>
 			</button>
 
 			<button style="main_button">
+				<condition var1="tw_busy" var2="0"/>
 				<placement x="%center_x%" y="%row11_y%"/>
 				<text>Partitioning</text>
 				<action function="partitionaskbyarkt"/>
@@ -6126,8 +6166,201 @@ edi				<conditions>
 			</action>
 		</page>
 
+		<page name="part_not_found">
+			<background color="%semi_transparent%"/>
+
+			<text>
+				<font resource="font_l" color="#FFC107"/>
+				<placement x="%center_x%" y="%row7_y%" placement="5"/>
+				<text>Nothing to format!</text>
+			</text>
+
+			<text>
+				<font resource="font_l" color="#FF9800"/>
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
+				<text>Windows &amp; ESP partitions do not exist!</text>
+			</text>
+
+			<button style="main_button_half_width">
+				<placement x="%center_x%" y="%row11_y%"/>
+				<text>{@ok_btn=OK}</text>
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<fill color="#000000">
+				<placement x="0" y="row25_y" w="%screen_width%" h="%navbar_height"/>
+			</fill>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="0" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%back_button_x%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="0" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%back_button_x%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="0" />
+				<placement x="%center_x%" y="%navbar_btn_y%" placement="4" />
+				<image resource="home" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">home</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="0" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%console_button_x%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="0" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%console_button_x%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="1" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%back_button_x_1%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="1" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%back_button_x_1%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="1" />
+				<placement x="%home_button_x_1%" y="%navbar_btn_y%" placement="4" />
+				<image resource="home" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">home</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="1" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%console_button_x_1%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="1" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%console_button_x_1%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="2" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%back_button_x_2%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="2" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%back_button_x_2%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="2" />
+				<placement x="%home_button_x_2%" y="%navbar_btn_y%" placement="4" />
+				<image resource="home" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">home</action>
+				</actions>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="2" />
+				<condition var1="tw_samsung_navbar" op="!=" var2="1" />
+				<placement x="%console_button_x_2%" y="%navbar_btn_y%" placement="4" />
+				<image resource="console" />
+				<condition var1="tw_busy" var2="0" />
+				<action function="overlay">slideout</action>
+			</button>
+
+			<button>
+				<condition var1="tw_navbar_button_position" op="=" var2="2" />
+				<condition var1="tw_samsung_navbar" op="=" var2="1" />
+				<placement x="%console_button_x_2%" y="%navbar_btn_y%" placement="4" />
+				<image resource="back" />
+				<condition var1="tw_busy" var2="0" />
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+
+			<action>
+				<touch key="power+voldown"/>
+				<action function="screenshot"/>
+			</action>
+		</page>
+
 		<page name="winformat_warn">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text style="text_m_fail">
 				<placement x="%center_x%" y="144" placement="5"/>
@@ -6142,7 +6375,7 @@ edi				<conditions>
 			<text>
 				<font resource="font_m" color="#FFC107"/>
 				<placement x="%center_x%" y="%row2_y%" placement="5"/>
-				<text>This will not delete Andorid Data.</text>
+				<text>This will not delete Android Data.</text>
 			</text>
 
 			<text style="text_m">
@@ -6155,51 +6388,63 @@ edi				<conditions>
 				<text>{@yes_continue=Type yes to continue.  Press back to cancel.}</text>
 			</text>
 
-			<!-- Only Win selected (ESP unchecked) -->
+			<!-- Windows checkbox - both present & selected -->
 			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
+				<condition var1="arkt_format_win" op="=" var2="1"/>
+				<condition var1="arkt_format_esp" op="=" var2="1"/>
+				<placement x="666" y="%row6_y%" textplacement="6"/>
+				<text>Format Windows</text>
+				<image resource="checkbox_true"/>
+				<action function="set">arkt_format_win=0</action>
+			</button>
+
+			<!-- Windows checkbox - both present, only win selected (force toggle ESP if untick) -->
+			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
 				<condition var1="arkt_format_win" op="=" var2="1"/>
 				<condition var1="arkt_format_esp" op="=" var2="0"/>
 				<placement x="666" y="%row6_y%" textplacement="6"/>
 				<text>Format Windows</text>
 				<image resource="checkbox_true"/>
 				<action function="set">arkt_format_win=0</action>
-				<action function="set">arkt_format_esp=1</action> <!-- auto-re-enable ESP -->
+				<action function="set">arkt_format_esp=1</action>
 			</button>
 
-			<!-- Only ESP selected (Win unchecked) -->
+			<!-- Windows checkbox - both present, Win unselected -->
 			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
 				<condition var1="arkt_format_win" op="=" var2="0"/>
-				<condition var1="arkt_format_esp" op="=" var2="1"/>
 				<placement x="666" y="%row6_y%" textplacement="6"/>
 				<text>Format Windows</text>
 				<image resource="checkbox_false"/>
 				<action function="set">arkt_format_win=1</action>
 			</button>
 
-			<!-- Both selected -->
+			<!-- Windows checkbox - Win Present, ESP missing (lock to true) -->
 			<button style="checkbox">
-				<condition var1="arkt_format_win" op="=" var2="1"/>
-				<condition var1="arkt_format_esp" op="=" var2="1"/>
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="0"/>
 				<placement x="666" y="%row6_y%" textplacement="6"/>
 				<text>Format Windows</text>
 				<image resource="checkbox_true"/>
-				<action function="set">arkt_format_win=0</action>
 			</button>
 
-			<!-- Neither selected — invalid state -->
-			<!-- Auto-correct by setting tw_format_win=1 -->
-			<button>
-				<condition var1="tw_format_win" op="=" var2="0"/>
-				<condition var1="tw_format_esp" op="=" var2="0"/>
-				<placement x="%center_x%" y="%row5_y%" placement="5"/>
-				<text>Fixing invalid checkbox state...</text>
-				<image resource="console"/>
-				<action function="set">tw_format_win=1</action>
-			</button>
-
-			<!-- Repeat exact same logic for ESP checkbox -->
-			<!-- ESP toggle when win=1 and esp=1 -->
+			<!-- Windows checkbox - Win missing (Lock to false) -->
 			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="0"/>
+				<placement x="666" y="%row6_y%" textplacement="6"/>
+				<text>Format Windows</text>
+				<image resource="checkbox_false"/>
+			</button>
+
+			<!-- ESP Checkbox - both present & both selected -->
+			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
 				<condition var1="arkt_format_win" op="=" var2="1"/>
 				<condition var1="arkt_format_esp" op="=" var2="1"/>
 				<placement x="1016" y="%row6_y%" textplacement="6"/>
@@ -6208,25 +6453,58 @@ edi				<conditions>
 				<action function="set">arkt_format_esp=0</action>
 			</button>
 
-			<!-- ESP toggle when win=0 and esp=1 (will fix win if needed) -->
+			<!-- ESP checkbox - both present, Only ESP selected (force toggle Win if unticked) -->
 			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
 				<condition var1="arkt_format_win" op="=" var2="0"/>
 				<condition var1="arkt_format_esp" op="=" var2="1"/>
 				<placement x="1016" y="%row6_y%" textplacement="6"/>
 				<text>Format ESP</text>
 				<image resource="checkbox_true"/>
 				<action function="set">arkt_format_esp=0</action>
-				<action function="set">arkt_format_win=1</action> <!-- fix: don't allow both off -->
+				<action function="set">arkt_format_win=1</action>
 			</button>
 
-			<!-- ESP toggle when unchecked -->
+			<!-- ESP checkbox - both present, ESP unselected -->
 			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="1"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
 				<condition var1="arkt_format_esp" op="=" var2="0"/>
 				<placement x="1016" y="%row6_y%" textplacement="6"/>
 				<text>Format ESP</text>
 				<image resource="checkbox_false"/>
 				<action function="set">arkt_format_esp=1</action>
 			</button>
+
+			<!-- ESP checkbox - ESP present, Win missing (lock to True) -->
+			<button style="checkbox">
+				<condition var1="arkt_win_present" op="=" var2="0"/>
+				<condition var1="arkt_esp_present" op="=" var2="1"/>
+				<placement x="1016" y="%row6_y%" textplacement="6"/>
+				<text>Format ESP</text>
+				<image resource="checkbox_true"/>
+			</button>
+
+			<!-- ESP checkbox - ESP missing (locked to false) -->
+			<button style="checkbox">
+				<condition var1="arkt_esp_present" op="=" var2="0"/>
+				<placement x="1016" y="%row6_y%" textplacement="6"/>
+				<text>Format ESP</text>
+				<image resource="checkbox_false"/>
+			</button>
+
+			<text style="text_m_fail">
+				<condition var1="arkt_win_present" op="=" var2="0"/>
+				<placement x="750" y="%row7_y%"/>
+				<text>(Not Present)</text>
+			</text>
+
+			<text style="text_m_fail">
+				<condition var1="arkt_esp_present" op="=" var2="0"/>
+				<placement x="1060" y="%row7_y%"/>
+				<text>(Not Present)</text>
+			</text>
 
 			<input>
 				<placement x="932" y="%row8_y%" w="70" h="%input_height%"/>
@@ -6237,7 +6515,7 @@ edi				<conditions>
 					<action function="overlay"/>
 					<action function="key">%tw_back%</action>
 					<action function="set">confirm_formatwin=</action>
-				    <action function="formatbyarkt"/>
+				    <action function="formatbyarkt">pass</action>
 				</actions>
 			</input>
 
@@ -6419,7 +6697,7 @@ edi				<conditions>
 		</page>
 
 		<page name="restore_warn">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text style="text_m_fail">
 				<placement x="%center_x%" y="%row1_y%" placement="5"/>
@@ -6636,37 +6914,46 @@ edi				<conditions>
 		</page>
 
 		<page name="msc_enabled">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text>
-				<font resource="font_m" color="#FFC107"/>
-				<placement x="%center_x%" y="%row9_y%" placement="5"/>
+				<font resource="font_l" color="#FFC107"/>
+				<placement x="%center_x%" y="%row2a_y%" placement="5"/>
 				<text>Mass storage is already enabled!</text>
 			</text>
 
 			<text>
-				<font resource="font_m" color="#FF9800"/>
-				<placement x="%center_x%" y="%row10_y%" placement="5"/>
-				<text>Do you want to Re-enable it?</text>
+				<font resource="font_l" color="#FF9800"/>
+				<placement x="%center_x%" y="%row4_y%" placement="5"/>
+				<text>What would you like to do?</text>
 			</text>
 
-			<button style="button_third_width">
-				<placement x="650" y="%row12_y%"/>
-				<text>No</text>
+			<button style="main_button_half_width">
+				<placement x="%col2_x_left%" y="%row6a_y%"/>
+				<text>Restart MSC</text>
 				<actions>
 					<action function="overlay"/>
 					<action function="key">%tw_back%</action>
+					<action function="mscbyarkt">enable</action>
 				</actions>
 			</button>
 
-			
-			<button style="button_third_width">
-				<placement x="1010" y="%row12_y%"/>
-				<text>Yes</text>
+			<button style="main_button_half_width">
+				<placement x="%center_x%" y="%row6a_y%"/>
+				<text>Disable MSC</text>
 				<actions>
 					<action function="overlay"/>
 					<action function="key">%tw_back%</action>
-					<action function="mscbyarkt">pass</action>
+					<action function="mscbyarkt">disable</action>
+				</actions>
+			</button>
+
+			<button style="main_button_half_width">
+				<placement x="center_x" y="%row11_y%"/>
+				<text>Cancel</text>
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
 				</actions>
 			</button>
 
@@ -6840,26 +7127,36 @@ edi				<conditions>
 		</page>
 
 		<page name="msc_enabled_warn">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text>
-				<font resource="font_m" color="#FFC107"/>
-				<placement x="%center_x%" y="%row9_y%" placement="5"/>
-				<text>Mass storage mode is enabled!</text>
+				<font resource="font_l" color="#FFC107"/>
+				<placement x="%center_x%" y="%row7_y%" placement="5"/>
+				<text>Mass storage mode is currently enabled!</text>
 			</text>
 
 			<text>
-				<font resource="font_m" color="#FF9800"/>
-				<placement x="%center_x%" y="%row10_y%" placement="5"/>
-				<text>Please reboot to TWRP to use this option!</text>
+				<font resource="font_l" color="#FF9800"/>
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
+				<text>You must disable MSC to use this option...</text>
 			</text>
-	
-			<button style="button_third_width">
-				<placement x="1010" y="%row12_y%"/>
-				<text>{@ok_btn=OK}</text>
+
+			<button style="main_button_half_width">
+				<placement x="%col2_x_left%" y="%row11_y%"/>
+				<text>Cancel</text>
 				<actions>
 					<action function="overlay"/>
 					<action function="key">%tw_back%</action>
+				</actions>
+			</button>
+	
+			<button style="main_button_half_width">
+				<placement x="%center_x%" y="%row11_y%"/>
+				<text>Disable &amp; Continue</text>
+				<actions>
+					<action function="overlay"/>
+					<action function="key">%tw_back%</action>
+				    <action function="mscbyarkt">disable_and_continue</action>
 				</actions>
 			</button>
 
@@ -7033,18 +7330,18 @@ edi				<conditions>
 		</page>
 
 		<page name="rotation_warn">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text>
 				<font resource="keylabel" color="#FFC107"/>
-				<placement x="%center_x%" y="%row9_y%" placement="5"/>
-				<text>Rotating Screen Now, PLease wait!</text>
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
+				<text>Rotating Screen Now, Please wait!</text>
 			</text>
 
 			<text>
 				<font resource="keylabel" color="#FF9800"/>
 				<placement x="%center_x%" y="%row10_y%" placement="5"/>
-				<text>Twrp will rotate to Portrait mode</text>
+				<text>TWRP will rotate to %arkt_next_rotation% mode</text>
 			</text>
 
 			<action>
@@ -7055,7 +7352,7 @@ edi				<conditions>
 		</page>
 
 		<page name="partition_ask">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text style="text_m_fail">
 				<placement x="%center_x%" y="144" placement="5"/>
@@ -7278,22 +7575,22 @@ edi				<conditions>
 		</page>
 
 		<page name="partition_warn">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text>
 				<font resource="font_l" color="#FFC107"/>
-				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
+				<placement x="%center_x%" y="%row7_y%" placement="5"/>
 				<text>Invalid Windows Partition Size input!</text>
 			</text>
 
 			<text>
 				<font resource="font_l" color="#FF9800"/>
-				<placement x="%center_x%" y="%row10_y%" placement="5"/>
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
 				<text>Enter, Minimum: 25 GB | Maximum: %arkt_blockpart_display% GB</text>
 			</text>
 
-			<button style="button_third_width">
-				<placement x="1010" y="%row12_y%"/>
+			<button style="main_button_half_width">
+				<placement x="%center_x%" y="%row11_y%"/>
 				<text>{@ok_btn=OK}</text>
 				<actions>
 					<action function="overlay"/>
@@ -7472,28 +7769,28 @@ edi				<conditions>
 		</page>
 
 		<page name="partition_confirm">
-			<background color="#000000CC"/>
+			<background color="%semi_transparent%"/>
 
 			<text>
 				<font resource="font_l" color="#FFC107"/>
-				<placement x="%center_x%" y="%row6_y%" placement="5"/>
+				<placement x="%center_x%" y="%row5_y%" placement="5"/>
 				<text>Windows partition: %win_part_size% GB</text>
 			</text>
 
 			<text>
 				<font resource="font_l" color="#FFC107"/>
-				<placement x="%center_x%" y="%row7a_y%" placement="5"/>
+				<placement x="%center_x%" y="%row6a_y%" placement="5"/>
 				<text>Android partition: %userdata_part_size% GB</text>
 			</text>
 
 			<text>
 				<font resource="font_l" color="#FF9800"/>
-				<placement x="%center_x%" y="%row9a_y%" placement="5"/>
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
 				<text>Do you want to confirm partitioning?</text>
 			</text>
 
-			<button style="button_third_width">
-				<placement x="650" y="%row12_y%"/>
+			<button style="main_button_half_width">
+				<placement x="%col2_x_left%" y="%row11_y%"/>
 				<text>No</text>
 				<actions>
 					<action function="overlay"/>
@@ -7502,8 +7799,8 @@ edi				<conditions>
 				</actions>
 			</button>
 
-			<button style="button_third_width">
-				<placement x="1010" y="%row12_y%"/>
+			<button style="main_button_half_width">
+				<placement x="%center_x%" y="%row11_y%"/>
 				<text>Yes</text>
 				<actions>
 					<action function="overlay"/>
@@ -7682,11 +7979,9 @@ edi				<conditions>
 		</page>
 
 		<page name="select_language">
-			<fill color="%semi_transparent%">
-				<placement x="0" y="0" w="%screen_width%" h="%screen_height%"/>
-			</fill>
+			<background color="%semi_transparent%"/>
 
-			<fill color="%background_color%">
+			<fill color="%background_color%" radius="32">
 				<placement x="%col2_x_left%" y="row4_y" w="%dialog_width%" h="%dialog_height%"/>
 			</fill>
 
